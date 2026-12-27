@@ -1,0 +1,105 @@
+statistic,section,description,reported,tolerance,basis
+candidates,2.1,Constituents in the candidate pool,1501.0,0.0,archived screening output
+candidates_in_five_sectors,2.1,Candidates in the five sectors,1070.0,0.0,archived screening output
+ago_market_cap_bn,2.1,Assured Guaranty capitalization on the screening date ($bn),2.9,0.005,archived screening output
+cvsa_market_cap_bn,2.1,Covista capitalization on the screening date ($bn),3.83,0.005,archived screening output
+nsit_market_cap_bn,2.1,Insight Enterprises capitalization on the screening date ($bn),4.98,0.005,archived screening output
+rejected_candidates,2.1,Rejected candidates,22.0,0.0,archived screening output
+rejected_over_5pct,2.1,Rejected with more than 5% of months missing,18.0,0.0,archived screening output
+rejected_smaller_gaps,2.1,Rejected with smaller gaps,4.0,0.0,archived screening output
+months,2.2,Monthly returns in the primary sample,203.0,0.0,replication
+mid_and_small_cap_stocks,2.2,Stocks from the S&P 400 and S&P 600,30.0,0.0,replication
+extreme_returns,2.3,Returns below -50% or above 200%,3.0,0.0,replication
+arwr_october_2014,2.3,"ARWR return, October 2014 (%)",-55.9,0.05,replication
+arwr_november_2016,2.3,"ARWR return, November 2016 (%)",-75.2,0.05,replication
+ccl_march_2020,2.3,"CCL return, March 2020 (%)",-60.6,0.05,replication
+vw_months,2.5,Months in the value-weighted sample,179.0,0.0,replication (CRSP)
+vw_first_month,2.5,First month of the value-weighted sample,201103.0,0.0,replication (CRSP)
+vw_last_month,2.5,Last month of the value-weighted sample,202601.0,0.0,replication (CRSP)
+volatility_decline_5_to_10,3.1,Volatility decline from 5 to 10 stocks (pp),1.8,0.005,replication
+volatility_decline_10_to_25,3.1,Volatility decline from 10 to 25 stocks (pp),0.94,0.005,replication
+volatility_increase_25_to_50,3.1,Volatility increase from 25 to 50 stocks (pp),0.05,0.005,replication
+arwr_volatility,3.1,ARWR monthly volatility (%),23.5,0.05,replication
+arwr_has_highest_volatility,3.1,ARWR has the highest volatility in the sample,1.0,0.0,replication
+arwr_share_of_first_five_variances,3.1,ARWR share of the first five variances (%),55.0,0.5,replication
+first_five_without_arwr_volatility,3.1,Volatility of the first five stocks without ARWR (%),6.82,0.005,replication
+ew5_more_volatile_than,3.1,Random portfolios less volatile than the alphabetical 5-stock portfolio (%),95.0,0.5,replication
+ew25_less_volatile_than,3.1,Random portfolios more volatile than the alphabetical 25-stock portfolio (%),78.0,0.5,replication
+equal_variance_25_50_t,3.1,"Pitman-Morgan t-statistic, 25 and 50 stocks",0.5,0.005,replication
+equal_variance_25_50_p,3.1,"Pitman-Morgan p-value, 25 and 50 stocks",0.62,0.005,replication
+market_volatility,3.1,S&P 500 monthly volatility (%),4.14,0.005,replication
+variance_term_decline_25_to_50,3.2,"Decline in the individual-variance term, 25 to 50 stocks (squared %)",2.3,0.05,replication
+covariance_term_increase_25_to_50,3.2,"Increase in the covariance term, 25 to 50 stocks (squared %)",2.8,0.05,replication
+second_25_have_lower_variance,3.2,The second 25 stocks have a lower average variance,1.0,0.0,replication
+second_25_have_higher_covariance,3.2,The second 25 stocks have a higher average covariance,1.0,0.0,replication
+average_covariance_floor,3.2,Volatility implied by the average covariance of 50 stocks (%),4.99,0.005,replication
+distance_from_floor,3.2,Volatility of the 50-stock portfolio above that floor (pp),0.15,0.005,replication
+ew50_unexplained_share,3.2,Variance of the 50-stock portfolio unexplained by the index (%),18.5,0.05,replication
+vw50_variance_reduction,3.3,"Variance reduction from value weighting, 50 stocks (%)",17.2,0.05,replication (CRSP)
+t_critical_202,4.1,"Two-sided 5% critical value, 202 degrees of freedom",1.97,0.005,replication
+ew50_autocorrelation,4.1,"First-order autocorrelation, 50-stock portfolio",-0.13,0.005,replication
+newey_west_errors_smaller,4.1,Newey-West standard errors are smaller for all portfolios,1.0,0.0,replication
+market_mean,4.1,Mean S&P 500 return (%),1.02,0.005,replication
+market_mean_t,4.1,t-statistic of the mean S&P 500 return,3.51,0.005,replication
+chi2_critical_2,4.2,"5% critical value, chi-squared with 2 degrees of freedom",5.99,0.005,replication
+acgl_minimum,4.2,Lowest ACGL return (%),-29.6,0.05,replication
+acgl_maximum,4.2,Highest ACGL return (%),26.3,0.05,replication
+ew5_normality_p,4.2,"Jarque-Bera p-value, 5 stocks",0.13,0.005,replication
+ew10_normality_p,4.2,"Jarque-Bera p-value, 10 stocks",0.06,0.005,replication
+median_stock_skewness,4.2,Median skewness of the 50 stocks,0.17,0.005,replication
+ew50_march_2020,4.2,"50-stock portfolio return, March 2020 (%)",-19.2,0.05,replication
+ew50_march_2020_z,4.2,"Distance from the mean, March 2020 (standard deviations)",-4.0,0.05,replication
+ew50_march_2020_normal_probability_per_100000,4.2,"Normal probability of that loss (per 100,000)",3.0,0.5,replication
+ew50_normal_quantile_1pct,4.2,"Normal 1% quantile, 50-stock portfolio (%)",-10.5,0.05,replication
+ew50_empirical_quantile_1pct,4.2,"Empirical 1% quantile, 50-stock portfolio (%)",-10.6,0.05,replication
+ew50_months_below_empirical_quantile,4.2,Observations at or below the empirical quantile (two or three),2.5,0.5,replication
+betas_different_from_zero,5,Betas different from zero at 5%,10.0,0.0,replication
+betas_above_one,5,Betas above one at 5%,4.0,0.0,replication
+betas_below_one,5,Betas below one at 5%,3.0,0.0,replication
+anf_beta_indistinguishable_from_one,5,The ANF beta is not distinguishable from one,1.0,0.0,replication
+positive_alphas,5,Positive intercepts,7.0,0.0,replication
+significant_alphas,5,Significant intercepts,0.0,0.0,replication
+largest_alpha_t,5,Largest t-statistic of an intercept,1.5,0.005,replication
+largest_alpha_t_is_bro,5,The largest t-statistic belongs to BRO,1.0,0.0,replication
+illustrative_alpha_overstatement,5,Intercept overstatement at a 2% dividend yield and unit beta (%),0.17,0.005,replication
+volatility_dispersion_ratio,6.1,"Dispersion of rolling relative to expanding volatility, WCC (about four)",4.0,0.5,replication
+wcc_november_2020,6.1,"WCC return, November 2020 (%)",58.1,0.05,replication
+wcc_rolling_volatility_october_2021,6.1,"WCC rolling volatility, October 2021 (%)",16.6,0.05,replication
+wcc_rolling_volatility_november_2021,6.1,"WCC rolling volatility, November 2021 (%)",8.0,0.05,replication
+wcc_march_2020,6.1,"WCC return, March 2020 (%)",-43.7,0.05,replication
+market_march_2020,6.1,"S&P 500 return, March 2020 (%)",-12.5,0.05,replication
+wcc_rolling_volatility_february_2020,6.1,"WCC rolling volatility, February 2020 (%)",11.3,0.05,replication
+wcc_rolling_volatility_march_2020,6.1,"WCC rolling volatility, March 2020 (%)",16.6,0.05,replication
+wcc_rolling_volatility_peak,6.1,Highest WCC rolling volatility (%),26.3,0.05,replication
+wcc_rolling_volatility_peak_month,6.1,Month of the highest WCC rolling volatility,202012.0,0.0,replication
+wcc_expanding_volatility_february_2020,6.1,"WCC expanding volatility, February 2020 (%)",9.9,0.05,replication
+wcc_expanding_volatility_march_2020,6.1,"WCC expanding volatility, March 2020 (%)",10.7,0.05,replication
+market_volatility_elevated_late_2022,6.1,Market rolling volatility is above average in the second half of 2022,1.0,0.0,replication
+wcc_volatility_not_elevated_late_2022,6.1,WCC rolling volatility is not above average in the second half of 2022,1.0,0.0,replication
+t_critical_10,6.2,"Two-sided 5% critical value, 10 degrees of freedom",2.23,0.005,replication
+full_sample_beta_lower,6.2,"Full-sample WCC beta, lower 95% limit",1.7,0.005,replication
+full_sample_beta_upper,6.2,"Full-sample WCC beta, upper 95% limit",2.25,0.005,replication
+full_sample_beta_robust_se,6.2,"Heteroskedasticity-robust standard error, full sample",0.19,0.005,replication
+expanding_beta_minimum_from_2013,6.2,Lowest expanding beta from 2013,1.9,0.005,replication
+expanding_beta_maximum_from_2013,6.2,Highest expanding beta from 2013,2.24,0.005,replication
+expanding_intervals_exclude_one,6.2,All expanding intervals exclude one,1.0,0.0,replication
+rolling_beta_minimum_month,6.2,Month of the lowest rolling beta,201305.0,0.0,replication
+rolling_beta_maximum_month,6.2,Month of the highest rolling beta,201710.0,0.0,replication
+rolling_intervals_with_one,6.2,Rolling intervals that include one,134.0,0.0,replication
+october_2017_market_volatility,6.2,"S&P 500 rolling volatility, October 2017 (%)",1.19,0.005,replication
+october_2017_beta_se,6.2,"Standard error of the rolling beta, October 2017",2.5,0.005,replication
+october_2017_beta_lower,6.2,"Rolling beta, October 2017, lower 95% limit",-1.24,0.005,replication
+october_2017_beta_upper,6.2,"Rolling beta, October 2017, upper 95% limit",9.92,0.005,replication
+march_2020_beta,6.2,"Rolling beta, March 2020",2.63,0.005,replication
+march_2020_beta_se,6.2,"Standard error of the rolling beta, March 2020",0.38,0.005,replication
+simulated_beta_sd_mean,6.2,Mean dispersion of rolling betas under a constant beta,0.75,0.005,replication
+simulated_beta_sd_p5,6.2,5th percentile of simulated dispersion,0.54,0.005,replication
+simulated_beta_sd_p95,6.2,95th percentile of simulated dispersion,1.02,0.005,replication
+observed_beta_sd,6.2,Observed dispersion of rolling betas,0.82,0.005,replication
+simulated_beta_minimum_median,6.2,Median lowest rolling beta in a simulated history,-0.1,0.05,replication
+simulated_beta_maximum_median,6.2,Median highest rolling beta in a simulated history,4.0,0.05,replication
+rolling_intervals_with_full_sample_beta,6.2,Rolling intervals that contain the full-sample beta,167.0,0.0,replication
+rolling_intervals_with_full_sample_beta_share,6.2,Share of rolling intervals that contain the full-sample beta (%),87.0,0.5,replication
+exceptions_october_2011_to_may_2012,6.2,Exceptions among the 8 windows from October 2011 through May 2012,8.0,0.0,replication
+exceptions_april_2022_to_january_2023,6.2,Exceptions among the 10 windows from April 2022 through January 2023,10.0,0.0,replication
+volatility_decline_5_to_25_share,7,"Relative volatility decline from 5 to 25 stocks (about one-third, %)",33.3333,2.0,replication

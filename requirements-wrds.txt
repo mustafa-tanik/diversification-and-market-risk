@@ -1,0 +1,3 @@
+# Optional. Needed only to download CRSP market capitalizations.
+-r requirements.txt
+wrds==3.5.0

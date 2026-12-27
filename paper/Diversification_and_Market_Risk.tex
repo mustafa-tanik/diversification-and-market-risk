@@ -1,0 +1,502 @@
+% Diversification and Market Risk in U.S. Equities
+% Compile with pdfLaTeX and BibTeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1in,right=1in,top=1.5in,bottom=1.5in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,xcolor}
+\usepackage{setspace,microtype,siunitx,caption,natbib}
+\usepackage[colorlinks=true,linkcolor=red,citecolor=blue,urlcolor=blue]{hyperref}
+\setstretch{1.222}
+\captionsetup{font=small,labelfont=sc,textfont=sc,labelsep=colon,justification=centering,skip=4pt}
+\sisetup{detect-all,table-number-alignment=center,input-symbols={()},group-digits=false}
+\makeatletter\setlength{\@fptop}{0pt}\makeatother
+\graphicspath{{figures/}}
+\setlength{\bibsep}{6pt plus 1pt}
+\renewcommand{\topfraction}{.9}\renewcommand{\bottomfraction}{.8}
+\renewcommand{\textfraction}{.08}\renewcommand{\floatpagefraction}{.8}
+\newcommand{\papername}{Diversification and Market Risk in U.S. Equities}
+\newcommand{\myname}{Mustafa Tanik}
+\newcommand{\exnote}[1]{\begin{minipage}{\linewidth}\setstretch{1}\footnotesize #1\end{minipage}\par\medskip}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\SE}{\operatorname{SE}}
+\hypersetup{pdftitle={\papername},pdfauthor={\myname}}
+\title{\papername}
+\author{\myname\thanks{Yale School of Management, Yale University. This project grew out of Professor Tobias J. Moskowitz's Quantitative Investing course (MGT 595).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\begin{abstract}
+\noindent\hspace*{15pt}How much risk can be diversified away by increasing the number of stocks in a portfolio? In this paper, monthly returns on 50 U.S.-listed stocks from January 2010 through November 2026 are used to compare four equally weighted portfolios. For each portfolio, return variance is decomposed into the contributions of individual stock variances and pairwise covariances. The marginal benefits of diversification are found to diminish as portfolio size increases. A comparison of equal-weighted and value-weighted portfolios further suggests that greater portfolio concentration does not necessarily imply greater volatility. To assess sensitivity to the estimation window, volatility and market beta are estimated using both expanding and rolling windows. The observed fluctuations in rolling beta estimates are consistent with sampling variation under a constant-beta model.
+\end{abstract}
+\clearpage
+\setcounter{page}{1}
+
+\section{Introduction}
+Exposure to any one firm can be reduced by spreading an investment across more stocks. The extent to which total risk falls depends on how closely the returns move together. This observation, formalized by \citet{markowitz1952}, implies that the variance of a large portfolio is governed by the covariances among its holdings and only marginally by their individual variances. Three practical questions follow naturally. How quickly is the benefit of adding stocks exhausted? Does concentration in a few large positions undo it? And how precisely can the market exposure that remains be estimated? 
+
+In this paper, these questions are examined with monthly returns on 50 U.S.-listed stocks drawn by stratified random sampling from five sectors and three size segments. The sample runs from January 2010 through November 2026. Equal-weighted portfolios of 5, 10, 25, and 50 stocks are formed, their variances are later decomposed, and the results are compared with value-weighted portfolios of the same stocks. The distribution of returns is then tested, market model regressions are estimated for ten stocks, and the volatility and beta of one stock, WESCO International (WCC), are tracked with expanding and rolling windows.
+
+Four following findings emerge from the analysis. First, most of the observed reduction in portfolio volatility is achieved with 25 stocks. Monthly volatility declines from 7.84\% to 5.10\% between 5 and 25 stocks and is slightly higher, at 5.14\%, with 50. The increase is small, is statistically indistinguishable from zero, and reflects which stocks enter the portfolio. Second, concentration and volatility are separate properties. The 50-stock value-weighted portfolio behaves, by a standard concentration measure, like a portfolio of about 11 equal positions, yet its variance is 17\% below that of the equal-weighted portfolio. Nearly all of the gap is matched by a lower market beta. Third, diversification does not deliver normally distributed returns. Fat tails are much less pronounced in the 50-stock portfolio than in the first stock in the sample, but normality is still rejected because common shocks, above all that of March 2020, survive averaging. Fourth, rolling 12-month betas for WCC range from $-1.02$ to 4.34. Much of this range can be produced by sampling error alone, so the fluctuations are not in themselves evidence that the underlying beta moves.
+
+The number of stocks needed for a diversified portfolio has been debated since \citet{evansarcher1968}, whose evidence is usually associated with a figure of about ten. \citet{statman1987} argues for at least 30 to 40. \citet{fama1976} shows that, in random samples of New York Stock Exchange stocks, most of the reduction in dispersion occurs with the first few securities. The present analysis examines whether established predictions describe a recent sample, and it asks how much of the variation in the estimates should be attributed to portfolio composition and to sampling error.
+
+\section{Data and Portfolio Construction}\label{sec:data}
+\subsection{Investment Universe}
+The candidate pool consists of the constituents of the S\&P 500, S\&P MidCap 400, and S\&P SmallCap 600 as listed on December 26, 2026. Five sectors are used: Consumer Discretionary, Financials, Industrials, Information Technology, and Health Care. These sectors contain 1,070 of the 1,501 candidates. Within each sector, four stocks are drawn at random from the S\&P 500, three from the S\&P 400, and three from the S\&P 600, for a total of 50. The draw is governed by a fixed random seed, so no judgment about individual firms enters the selection. The aim is a cross-section that spans size and industry, and no investment view is implied. At least three firms are small by a conventional standard: market capitalizations below \$5 billion were verified on the screening date for Assured Guaranty (\$2.90 billion), Covista (\$3.83 billion), and Insight Enterprises (\$4.98 billion).
+
+A stock is retained only if a price is available for every month from December 2009 through November 2026. When a selected stock fails this requirement, it is replaced by the next random draw from the same sector and index. Twenty-two candidates were rejected, 18 with more than 5\% of months missing and four with smaller gaps. The result we get is a balanced panel without imputation. The final universe is listed in Table~\ref{tab:universe} and the rejected candidates in Table~\ref{tab:screen}, both in Appendix~\ref{sec:firms}.
+
+\subsection{Prices, Returns, and Portfolios}
+Month-end prices are obtained from Yahoo Finance at a monthly frequency. Stock prices are adjusted for splits and dividends. The simple return on stock $i$ in month $t$ is
+\begin{equation}
+r_{it}=\frac{P_{it}}{P_{i,t-1}}-1,\label{eq:ret}
+\end{equation}
+where $P_{it}$ is the adjusted closing price. The December 2009 price is used only to compute the January 2010 return. The primary sample contains $T=203$ monthly returns for each stock, with none missing.
+
+The 50 stocks are ordered alphabetically by ticker, and nested portfolios are formed from the first $N=5$, 10, 25, and 50. The equal-weighted portfolio return is
+\begin{equation}
+R_{Nt}=\frac{1}{N}\sum_{i=1}^{N}r_{it}.\label{eq:ew}
+\end{equation}
+Equation~\eqref{eq:ew} implies rebalancing to equal weights each month. Transaction costs are ignored.
+
+The market proxy selected is the S\&P 500 price index. Its return excludes dividends, whereas the stock returns include them. The mismatch has little effect on estimated volatilities and betas because dividend yields vary little from month to month. However, it does affect levels. The average market return is understated by roughly the average monthly dividend yield, and regression intercepts are overstated accordingly, as later discussed in Section~\ref{sec:mm}. The index is also dominated by very large firms, while 30 of the 50 sample stocks are mid- or small-capitalization firms.
+
+\subsection{Extreme Returns}
+Returns below $-50\%$ or above $200\%$ are flagged for review. Three observations meet the criterion. Arrowhead Pharmaceuticals (ARWR) lost 55.9\% in October 2014, when interim trial results for its hepatitis B candidate fell short of expectations \citep{campbell2014}, and 75.2\% in November 2016, when the development of three clinical candidates was discontinued \citep{arrowhead2016}. Carnival (CCL) lost 60.6\% in March 2020, the month in which its global fleet operations were paused \citep{carnival2020}. The timing of each return is consistent with a documented event, and no data error is indicated. All three observations are retained without winsorization.
+
+\subsection{Limitations of the Sample}
+The universe is drawn from current index members with nearly 17 years of continuous prices. Firms that failed, were acquired, or left the indices are absent. As \citet{brownetal1992} show in the context of fund performance, conditioning on survival can distort inference about returns. Here it probably raises average returns, and it may lower measured volatility if failed firms were unusually risky. Contemporary membership introduces a related look-ahead bias, since a firm in the S\&P 500 in 2026 is likely to have grown since 2010. The size of these effects cannot be measured with the available data. Younger firms are excluded by construction, only five of eleven sectors are represented, and equal allocations across sectors do not reproduce market weights. The results are best read as evidence on how risk behaves within this sample, and average returns are not treated as estimates of what an investor could have expected in 2010.
+
+\subsection{Value-Weighted Sample}
+Value weights require historical market capitalizations, which are taken from the Center for Research in Security Prices (CRSP). A month enters the comparison only when the prior month-end capitalization is available for all 50 stocks. The comparison begins in March 2011 because capitalization data for Novanta (NOVT) are incomplete before that date, and it ends in January 2026 because the CRSP file ends in December 2025. The resulting sample has 179 months.\footnote{Covista is matched to CRSP under its former ticker, ATGE, and a single share class is used for Lennar. Returns in the value-weighted portfolios are the same adjusted returns used elsewhere in the paper. Only the weights are derived from CRSP.} Whenever equal- and value-weighted portfolios are compared, both are measured over these 179 months.
+
+\section{Diversification and Portfolio Risk}\label{sec:div}
+\subsection{Equal-Weighted Portfolio Performance}\label{sec:ew}
+Panel A of Table~\ref{tab:risk} summarizes monthly returns for the four portfolios, and the left panel of Figure~\ref{fig:div} plots the standard deviations. Volatility falls by 1.80 percentage points as the portfolio grows from 5 to 10 stocks and by a further 0.94 points between 10 and 25. The curve is steep at first and then flat, as portfolio theory predicts.
+
+\begin{table}[tbp]
+\caption{Equal-Weighted Portfolio Risk and Variance Decomposition}\label{tab:risk}
+\exnote{Panel A describes monthly returns on equal-weighted portfolios of the first $N$ stocks in alphabetical order. Volatility is the sample standard deviation. Random selection is the volatility implied by the expected variance of $N$ stocks drawn at random from the 50. Market beta and $R^2$ are from regressions on the S\&P 500 return. Panel B decomposes portfolio variance according to Equation~\eqref{eq:decomp}. Average variance and covariance are computed across the $N$ stocks. The variance contribution is average variance divided by $N$, and the covariance contribution is the remainder. The sample is January 2010 through November 2026 (203 months).}
+\centering\small\setstretch{1.05}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lS[table-format=2.2]S[table-format=3.2]S[table-format=2.2]S[table-format=-2.2]S[table-format=2.2]S[table-format=2.2]S[table-format=2.2]@{}}
+\toprule
+\multicolumn{8}{@{}l}{\textit{Panel A: Portfolio returns}} \\
+\addlinespace[2pt]
+Stocks & {\shortstack{Mean\\(\%)}} & {\shortstack{Volatility\\(\%)}} & {\shortstack{Random\\selection (\%)}} & {Skewness} & {\shortstack{Excess\\kurtosis}} & {\shortstack{Market\\beta}} & {$R^2$} \\
+\midrule
+5 & 1.98 & 7.84 & 6.34 & 0.07 & 0.69 & 1.21 & 0.41 \\
+10 & 1.60 & 6.04 & 5.71 & -0.27 & 0.61 & 1.13 & 0.60 \\
+25 & 1.44 & 5.10 & 5.29 & -0.35 & 0.83 & 1.08 & 0.77 \\
+50 & 1.45 & 5.14 & 5.14 & -0.41 & 0.91 & 1.12 & 0.82 \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Panel B: Variance decomposition ($\times10^{-4}$, except shares)}} \\
+\addlinespace[2pt]
+ & & \multicolumn{2}{c}{Average} & \multicolumn{2}{c}{Contribution} & \multicolumn{2}{c}{Share (\%)} \\ \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Stocks & {\shortstack{Portfolio\\variance}} & {Variance} & {Covariance} & {Variances} & {Covariances} & {Variances} & {Covariances} \\
+\midrule
+5 & 61.40 & 199.17 & 26.96 & 39.83 & 21.57 & 64.9 & 35.1 \\
+10 & 36.42 & 133.22 & 25.67 & 13.32 & 23.10 & 36.6 & 63.4 \\
+25 & 25.97 & 109.27 & 22.50 & 4.37 & 21.60 & 16.8 & 83.2 \\
+50 & 26.43 & 101.36 & 24.90 & 2.03 & 24.41 & 7.7 & 92.3 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[tbp]
+\caption{Portfolio Size, Volatility, and the Role of Individual Variances}\label{fig:div}
+\exnote{The left panel plots the standard deviation of monthly equal-weighted portfolio returns against the number of stocks. The solid line connects the four alphabetical portfolios. The dashed line is the volatility implied by the expected variance of a portfolio of $N$ stocks chosen at random from the 50, given by Equation~\eqref{eq:decomp} with 50-stock average variances and covariances. The right panel plots the percentage of portfolio variance contributed by individual stock variances. The sample is January 2010 through November 2026.}
+\includegraphics[width=.49\linewidth]{figure_1a.pdf}\hfill
+\includegraphics[width=.49\linewidth]{figure_1b.pdf}
+\end{figure}
+
+Two features depart from the smooth textbook curve. The five-stock portfolio is unusually volatile, and volatility rises by just under 0.05 percentage points between 25 and 50 stocks. Both can be traced to composition. The first five tickers include ARWR, whose monthly volatility of 23.5\% is the highest in the sample. Its variance accounts for 55\% of the sum of the five variances, and an equal-weighted portfolio of the other four stocks has a volatility of 6.82\%. Theory predicts a monotonic decline in expected variance when stocks are added at random from a common population. It makes no such prediction for a single ordered sequence, in which each addition changes the average variance and covariance of the holdings as well as their number.
+
+The role of ordering can be measured directly. If $N$ stocks are chosen at random from the 50, the expected portfolio variance depends only on the average variance and average covariance of the full set. The implied volatilities, shown in Panel A, decline smoothly from 6.34\% to 5.14\%. In 20,000 random draws, the alphabetical five-stock portfolio is more volatile than about 95\% of alternatives, whereas the 25-stock portfolio is less volatile than about 78\% of them. A relatively fortunate set of 25 stocks thus gives way to the full-sample average at 50. The change is also well within sampling error. A Pitman--Morgan test, which allows for the correlation between two nested portfolios \citep{pitman1939,morgan1939}, does not reject equal variances ($t=0.50$, $p=0.62$). \citet[pp.~253--254]{fama1976} documents similar irregularities in random samples of 50 stocks.
+
+Adding stocks does not appear capable of removing all volatility. The curve flattens near 5\% per month, compared with 4.14\% for the S\&P 500 itself. The reason lies in the covariance terms examined next.
+
+\subsection{Portfolio Variance Decomposition}\label{sec:decomp}
+For a portfolio with weights $w_i$, let $\sigma_i^2=\Var(r_i)$ and $\sigma_{ij}=\Cov(r_i,r_j)$. Portfolio variance is
+\begin{equation}
+\sigma_p^2=\sum_{i=1}^{N}\sum_{j=1}^{N}w_iw_j\sigma_{ij}
+=\underbrace{\sum_{i=1}^{N}w_i^2\sigma_i^2}_{\text{individual variances}}
++\underbrace{\sum_{i=1}^{N}\sum_{j\neq i}w_iw_j\sigma_{ij}}_{\text{covariances}}.\label{eq:var}
+\end{equation}
+With $w_i=1/N$, there are $N$ variance terms and $N(N-1)$ covariance terms, each multiplied by $1/N^2$. Let $\bar\sigma_N^2$ denote the average variance and $\bar\sigma_{ij,N}$ the average pairwise covariance among the $N$ stocks. Then
+\begin{equation}
+\sigma_{N}^2=\frac{1}{N}\bar\sigma_N^2+\left(1-\frac{1}{N}\right)\bar\sigma_{ij,N}.\label{eq:decomp}
+\end{equation}
+The first term is computed from the sample variances of the individual stocks, and the covariance contribution is obtained as the difference between portfolio variance and that term. Direct summation of all pairwise covariances gives identical values.
+
+If average variance remains bounded and average covariance converges to $\bar\sigma_{ij}$ as stocks are added, then
+\begin{equation}
+\lim_{N\to\infty}\sigma_N^2=\bar\sigma_{ij}.\label{eq:limit}
+\end{equation}
+Individual variances vanish from the limit, and average covariance does not. Risk could be eliminated entirely only if that limit were zero.
+
+Panel B of Table~\ref{tab:risk} supports this account. The contribution of individual variances falls from $39.8\times10^{-4}$ to $2.0\times10^{-4}$, slightly faster than $1/N$ because average variance also declines as ARWR is diluted. The covariance contribution shows no trend and stays between $21.6\times10^{-4}$ and $24.4\times10^{-4}$. The share of variance due to individual variances therefore drops from 64.9\% to 7.7\%, tracing the convex path in the right panel of Figure~\ref{fig:div}. \citet[p.~252]{fama1976} reports a share below one-tenth for 50 New York Stock Exchange stocks in an earlier era, so the magnitude is not peculiar to this sample.
+
+The decomposition also accounts for the increase in volatility between 25 and 50 stocks. The individual-variance term falls by $2.3\times10^{-4}$, as expected, but the covariance term rises by $2.8\times10^{-4}$. The second 25 stocks are individually less volatile than the first 25 and covary more strongly with one another. In a portfolio that already holds 25 stocks, the second effect matters more. If the average covariance of the 50 stocks is taken as an estimate of the limit in Equation~\eqref{eq:limit}, the implied floor is 4.99\% per month, only 0.15 percentage points below the volatility of the 50-stock portfolio. Within this population, the estimated benefits of further diversification are limited.
+
+Moreover, the covariance contribution should not be equated with systematic risk. The two coincide in the limit only if a common factor structure holds and the remaining components of return are uncorrelated across stocks. The data indicate that the second condition fails when the S\&P 500 is the only factor. A regression of the 50-stock portfolio on the index leaves 18.5\% of variance unexplained. If the residuals were uncorrelated across stocks, that figure could not exceed the 7.7\% contributed by individual variances. The excess must come from positive residual covariances. Shared exposure to smaller firms or to particular industries is a natural candidate, although it is not tested here. Such risk may be diversifiable with a broader set of assets even though it is not diversified away within this one.
+
+\subsection{Value Weighting and Portfolio Concentration}\label{sec:vw}
+Equation~\eqref{eq:var} gives no general ranking of equal- and value-weighted portfolios. Value weighting concentrates capital in fewer stocks, which raises the contribution of individual variances if all else is equal. It also shifts capital toward larger firms. If these have lower volatilities, or lower covariances with the rest of the portfolio, total variance can fall. Which effect dominates depends on the dispersion of market capitalizations, the relation between size and volatility, and the correlations among the largest holdings.
+
+The value-weighted return is
+\begin{equation}
+R^{VW}_{Nt}=\sum_{i=1}^{N}w_{i,t-1}r_{it},\qquad
+w_{i,t-1}=\frac{ME_{i,t-1}}{\sum_{j=1}^{N}ME_{j,t-1}},\label{eq:vw}
+\end{equation}
+where $ME_{i,t-1}$ is market capitalization at the end of the previous month. Lagged weights ensure that the portfolio could have been formed before the return was observed. Concentration is measured by the Herfindahl--Hirschman Index and its inverse, the effective number of stocks:
+\begin{equation}
+HHI_{N,t-1}=\sum_{i=1}^{N}w_{i,t-1}^2,\qquad N^{\mathit{eff}}_{N,t-1}=\frac{1}{HHI_{N,t-1}}.\label{eq:hhi}
+\end{equation}
+Equal weights give $HHI=1/N$ and an effective number of $N$. Both measures are computed each month and then averaged.
+
+\begin{table}[tbp]
+\caption{Equal-Weighted and Value-Weighted Portfolios}\label{tab:vw}
+\exnote{EW and VW denote equal- and value-weighted portfolios of the same stocks. Value weights use market capitalization at the end of the previous month. The variance ratio is VW variance divided by EW variance, and the difference is VW minus EW volatility in percentage points (pp). HHI is the Herfindahl--Hirschman Index. HHI and the effective number of stocks are averages of monthly values. In Panel B, the market component is $\hat\beta^2s_m^2$ from a regression on the S\&P 500 return, and the residual component is the remainder of portfolio variance. The last column reports the two-sided $p$-value of the Pitman--Morgan test of equal EW and VW variances. The sample is March 2011 through January 2026 (179 months).}
+\centering\small\setstretch{1.05}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lS[table-format=2.2]S[table-format=2.2]S[table-format=-2.2]S[table-format=2.2]S[table-format=2.3]S[table-format=2.3]S[table-format=2.3]@{}}
+\toprule
+\multicolumn{8}{@{}l}{\textit{Panel A: Volatility and concentration}} \\
+\addlinespace[2pt]
+ & \multicolumn{2}{c}{Volatility (\%)} & {Difference} & {Variance} & \multicolumn{2}{c}{HHI} & {Effective} \\ \cmidrule(lr){2-3}\cmidrule(lr){6-7}
+Stocks & {EW} & {VW} & {(pp)} & {ratio} & {EW} & {VW} & {stocks (VW)} \\
+\midrule
+5 & 7.67 & 7.18 & -0.49 & 0.88 & 0.200 & 0.637 & 1.67 \\
+10 & 5.86 & 5.89 & 0.03 & 1.01 & 0.100 & 0.298 & 3.47 \\
+25 & 4.97 & 5.16 & 0.19 & 1.08 & 0.040 & 0.149 & 6.78 \\
+50 & 5.03 & 4.58 & -0.45 & 0.83 & 0.020 & 0.089 & 11.35 \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Panel B: Market and residual variance ($\times10^{-4}$, except beta and $p$-value)}} \\
+\addlinespace[2pt]
+ & \multicolumn{2}{c}{Market beta} & \multicolumn{2}{c}{Market component} & \multicolumn{2}{c}{Residual component} & {Equal var.} \\ \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Stocks & {EW} & {VW} & {EW} & {VW} & {EW} & {VW} & {$p$-value} \\
+\midrule
+5 & 1.23 & 1.21 & 24.72 & 23.91 & 34.08 & 27.68 & 0.248 \\
+10 & 1.15 & 1.12 & 21.92 & 20.77 & 12.42 & 13.92 & 0.914 \\
+25 & 1.09 & 1.09 & 19.61 & 19.68 & 5.05 & 6.91 & 0.359 \\
+50 & 1.13 & 1.01 & 21.11 & 16.84 & 4.22 & 4.13 & 0.009 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[tbp]
+\caption{Equal-Weighted and Value-Weighted Portfolios}\label{fig:vw}
+\exnote{The left panel plots the standard deviation of monthly returns on equal- and value-weighted portfolios of the same stocks. The right panel plots the effective number of stocks, defined in Equation~\eqref{eq:hhi} and averaged over months. Value weights are based on market capitalization at the end of the previous month. The sample is March 2011 through January 2026 (179 months).}
+\includegraphics[width=.49\linewidth]{figure_1c_volatility.pdf}\hfill
+\includegraphics[width=.49\linewidth]{figure_1c_concentration.pdf}
+\end{figure}
+
+Panel A of Table~\ref{tab:vw} and Figure~\ref{fig:vw} show that value weighting concentrates every portfolio heavily. The five-stock portfolio has an effective size of 1.7, and the 50-stock portfolio has one of 11.4. The effect on volatility nonetheless differs in sign across sizes. Value weighting lowers volatility with 5 and 50 stocks, raises it with 25, and makes little difference with 10. The largest divergence relative to sampling error occurs at 50 stocks, where variance is 17.2\% lower under value weighting and volatility is 4.58\% instead of 5.03\%. The Pitman--Morgan test rejects equal variances in this case ($p=0.009$) but in none of the others. The test assumes bivariate normality, which Section~\ref{sec:norm} later calls into question, so the $p$-value is approximate.
+
+Greater concentration therefore need not mean greater volatility. The Herfindahl--Hirschman Index measures how evenly capital is divided. It contains no information about the volatility of the largest holdings or about how they move together.
+
+Panel B offers evidence on the source of the gap. Each portfolio's variance is divided into a market component, $\hat\beta^2 s_m^2$, where $s_m^2$ is the sample variance of the market return, and a residual. For the 50-stock portfolios, the market component falls from $21.1\times10^{-4}$ under equal weighting to $16.8\times10^{-4}$ under value weighting, as beta declines from 1.13 to 1.01. The residual component is nearly unchanged, at $4.2\times10^{-4}$ and $4.1\times10^{-4}$. In an accounting sense, the lower market exposure of the value-weighted portfolio explains almost the entire difference. A beta close to one is partly to be expected, because the largest firms in the sample are also constituents of the capitalization-weighted index used as the benchmark.
+
+Why the heavily weighted stocks have lower betas is a separate question. Greater maturity, broader operations, and lower leverage are plausible explanations, but none is tested in this paper. A complete attribution to constituent volatilities and correlations would require the monthly weights, which are not part of the available data. The comparison at 10 and 25 stocks also shows that a volatility advantage is not a general property of value weighting.
+
+\section{Statistical Properties of Returns}\label{sec:stat}
+\subsection{Statistical Significance of Mean Returns}\label{sec:mean}
+For each equal-weighted portfolio, the hypothesis $H_0\!:\mu_N=0$ is tested against $H_1\!:\mu_N\neq0$ with
+\begin{equation}
+t_N=\frac{\bar R_N}{\SE(\bar R_N)},\qquad \SE(\bar R_N)=\frac{s_N}{\sqrt{T}},\label{eq:t}
+\end{equation}
+where $\bar R_N$ and $s_N$ are the sample mean and standard deviation. If returns are independent and identically normally distributed, $t_N$ follows a Student $t$ distribution with $T-1=202$ degrees of freedom under the null. The two-sided 5\% critical value is 1.97. With 203 observations, the approximation remains reasonable under moderate non-normality. Serial dependence and changing volatility are more serious concerns, since either can invalidate the standard error in Equation~\eqref{eq:t}.
+
+\begin{table}[tbp]
+\caption{Tests of Mean Monthly Returns}\label{tab:mean}
+\exnote{The table reports two-sided tests of the hypothesis that the mean monthly return on each equal-weighted portfolio is zero. The standard error (SE) is $s_N/\sqrt{T}$, and $p$-values are based on the Student $t$ distribution with 202 degrees of freedom. The Newey--West $t$-statistic uses 12 lags and is reported for comparison. The sample is January 2010 through November 2026 (203 months).}
+\centering\small\setstretch{1.05}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lS[table-format=1.2]S[table-format=1.2]S[table-format=1.2]cS[table-format=1.2]c@{}}
+\toprule
+Stocks & {Mean (\%)} & {SE (\%)} & {$t$-statistic} & {$p$-value} & {\shortstack{Newey--West\\$t$-statistic}} & {\shortstack{Reject $H_0$\\at 5\%}} \\
+\midrule
+5 & 1.98 & 0.55 & 3.60 & {$4.0\times10^{-4}$} & 3.67 & {Yes} \\
+10 & 1.60 & 0.42 & 3.79 & {$2.0\times10^{-4}$} & 4.59 & {Yes} \\
+25 & 1.44 & 0.36 & 4.04 & {$7.6\times10^{-5}$} & 5.46 & {Yes} \\
+50 & 1.45 & 0.36 & 4.03 & {$7.9\times10^{-5}$} & 5.95 & {Yes} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:mean} shows that the null is rejected for all four portfolios. The 5-stock portfolio has the highest mean, 1.98\% per month, and the lowest $t$-statistic, 3.60. Moving to 25 stocks lowers the mean but reduces the standard error by more, and the $t$-statistic rises to 4.04. Diversification thus sharpens inference about average returns even when it does not raise them. Standard errors that allow for heteroskedasticity and autocorrelation \citep{neweywest1987} lead to the same conclusion. They are smaller than the conventional ones, especially for the larger portfolios, consistent with the negative first-order autocorrelation of $-0.13$ in the 50-stock portfolio.
+
+A positive mean raw return is not evidence of superior performance. The null of zero ignores both the risk-free rate and compensation for market risk, and the S\&P 500 price index also has a significantly positive mean over this period (1.02\% per month, $t=3.51$). The sample covers a long expansion in equity prices, and its firms are known to have survived. The tests therefore do not establish that comparable returns were available in advance.
+
+\subsection{Return Distributions and Normality}\label{sec:norm}
+Mean-variance analysis is exact when utility is quadratic or returns are jointly normal \citep{moskowitz2026}. The adequacy of the normal approximation is examined for the first stock in the alphabetical ordering, Arch Capital Group (ACGL), for the 50-stock equal-weighted portfolio, and for the S\&P 500. Let $m_k=T^{-1}\sum_{t}(R_t-\bar R)^k$ denote the $k$th central sample moment. Skewness and excess kurtosis are
+\begin{equation}
+S=\frac{m_3}{m_2^{3/2}},\qquad K_{\mathit{ex}}=\frac{m_4}{m_2^{2}}-3,\label{eq:sk}
+\end{equation}
+and both equal zero in a normal population. The statistic of \citet{jarquebera1980,jarquebera1987},
+\begin{equation}
+JB=\frac{T}{6}\left(S^2+\frac{K_{\mathit{ex}}^2}{4}\right),\label{eq:jb}
+\end{equation}
+is asymptotically distributed as $\chi^2$ with two degrees of freedom under normality, with a 5\% critical value of 5.99.
+
+\begin{table}[tbp]
+\caption{Skewness, Kurtosis, and Normality}\label{tab:jb}
+\exnote{The table reports skewness, excess kurtosis, and the Jarque--Bera statistic defined in Equations~\eqref{eq:sk} and~\eqref{eq:jb}. The $p$-values are based on the $\chi^2$ distribution with two degrees of freedom. ACGL is Arch Capital Group, and the 50-stock portfolio is equal-weighted. Panel A uses January 2010 through November 2026. Panel B omits the March 2020 observation.}
+\centering\small\setstretch{1.05}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lS[table-format=3.0]S[table-format=-1.2]S[table-format=-1.2]S[table-format=3.2]cc@{}}
+\toprule
+\multicolumn{7}{@{}l}{\textit{Panel A: Full sample}} \\
+\addlinespace[2pt]
+Series & {Months} & {Skewness} & {\shortstack{Excess\\kurtosis}} & {Jarque--Bera} & {$p$-value} & {\shortstack{Reject\\at 5\%}} \\
+\midrule
+ACGL & 203 & -0.26 & 4.11 & 145.21 & {$2.9\times10^{-32}$} & {Yes} \\
+50-stock portfolio & 203 & -0.41 & 0.91 & 12.54 & {0.002} & {Yes} \\
+S\&P 500 & 203 & -0.30 & 0.52 & 5.41 & {0.067} & {No} \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Panel B: Excluding March 2020}} \\
+\addlinespace[2pt]
+ACGL & 202 & 0.42 & 1.80 & 33.07 & {$6.6\times10^{-8}$} & {Yes} \\
+50-stock portfolio & 202 & -0.16 & 0.09 & 0.92 & {0.630} & {No} \\
+S\&P 500 & 202 & -0.19 & 0.29 & 1.92 & {0.383} & {No} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Panel A of Table~\ref{tab:jb} reports the results. Normality is rejected decisively for ACGL, whose excess kurtosis of 4.11 reflects monthly returns as extreme as $-29.6\%$ and 26.3\%. It is also rejected for the 50-stock portfolio, though by a much smaller margin. For the S\&P 500 it is not rejected at the 5\% level ($p=0.067$). This last result does not show that index returns are normal. The point estimates still indicate negative skewness and fat tails, the $p$-value is close to the threshold, and the test has limited power against mild departures in a sample of this length.
+
+The comparison between ACGL and the portfolio is consistent with the intuition of the central limit theorem, by which averages of many weakly dependent variables approach normality. The theorem applies to the stock-specific component of returns. It offers no assurance about the common component, which is not averaged away. Three observations suggest that this distinction matters. First, excess kurtosis does not fall steadily with portfolio size. Table~\ref{tab:risk} shows that it is higher with 50 stocks than with 5, and normality is not rejected for the two smallest portfolios ($p=0.13$ and $p=0.06$). Second, skewness becomes more negative as stocks are added, moving from 0.07 to $-0.41$, although the median stock has positive skewness of 0.17. Averaging removes the idiosyncratic gains that skew individual returns to the right and leaves the joint declines. Third, the rejection depends largely on a single common shock. When March 2020 is excluded (Panel B), excess kurtosis in the 50-stock portfolio falls to 0.09 and normality is no longer rejected. For ACGL, the rejection survives. Here, the exclusion is a diagnostic and not a correction, since that month is precisely the kind of event for which risk is measured.
+
+The implications for risk measurement are concrete. In March 2020 the 50-stock portfolio lost 19.2\%, 4.0 standard deviations below its mean. A normal distribution assigns such a loss a probability of about 3 in 100,000 per month, yet it occurred once in 203. At the 1\% level, by contrast, the normal quantile of $-10.5\%$ is almost identical to the empirical quantile of $-10.6\%$, although the latter rests on only two or three observations. For this portfolio, value-at-risk based on normality is adequate at moderate confidence levels and seriously understates the size of the worst outcomes. \citet[p.~38]{fama1976} accepts normality as a working approximation for monthly returns while acknowledging slightly fat tails, and the present evidence supports a similar reading with a sharper caveat about the extreme left tail.
+
+\section{Market Exposure and Individual Stock Returns}\label{sec:mm}
+The sensitivity of individual stocks to the market is estimated with the market model,
+\begin{equation}
+r_{it}=\alpha_i+\beta_iR_{mt}+\varepsilon_{it},\label{eq:mm}
+\end{equation}
+where $R_{mt}$ is the return on the S\&P 500 and $\varepsilon_{it}$ is a mean-zero disturbance uncorrelated with $R_{mt}$. The ordinary least squares (OLS) estimators are
+\begin{equation}
+\hat\beta_i=\frac{\widehat{\Cov}(r_i,R_m)}{\widehat{\Var}(R_m)},\qquad
+\hat\alpha_i=\bar r_i-\hat\beta_i\bar R_m.\label{eq:ols}
+\end{equation}
+Beta measures the average change in a stock's return associated with a one-percentage-point change in the market return. The coefficient of determination, $R^2$, is the fraction of the stock's variance associated with the market, and $1-R^2$ is the fraction left to residual risk. Two stocks are drawn at random from each sector.
+
+\begin{table}[tbp]
+\caption{Market Model Regressions}\label{tab:mm}
+\exnote{The table reports OLS estimates of Equation~\eqref{eq:mm} for ten stocks, two drawn at random from each sector. Intercepts and their standard errors (SE) are in percent per month. Residual volatility is the standard error of the regression in percent per month. Standard errors are conventional OLS standard errors with 201 degrees of freedom. The regressor is the return on the S\&P 500 price index, and returns are not in excess of the risk-free rate. The sample is January 2010 through November 2026 (203 months).}
+\centering\small\setstretch{1.05}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llS[table-format=-1.2]S[table-format=1.2]S[table-format=1.2]S[table-format=1.2]S[table-format=1.2]S[table-format=2.2]@{}}
+\toprule
+Stock & {Sector} & {$\hat\alpha$ (\%)} & {SE($\hat\alpha$)} & {$\hat\beta$} & {SE($\hat\beta$)} & {$R^2$} & {\shortstack{Residual\\vol.\ (\%)}} \\
+\midrule
+ANF & Consumer Discretionary & 0.72 & 1.04 & 1.44 & 0.24 & 0.15 & 14.39 \\
+BKNG & Consumer Discretionary & 0.51 & 0.54 & 1.31 & 0.13 & 0.34 & 7.51 \\
+HIG & Financials & 0.26 & 0.44 & 1.03 & 0.10 & 0.34 & 6.02 \\
+BRO & Financials & 0.63 & 0.42 & 0.72 & 0.10 & 0.21 & 5.82 \\
+BAX & Health Care & -0.32 & 0.49 & 0.65 & 0.12 & 0.14 & 6.83 \\
+HAE & Health Care & 0.67 & 0.72 & 0.55 & 0.17 & 0.05 & 9.94 \\
+NSIT & Industrials & 0.33 & 0.66 & 1.50 & 0.16 & 0.32 & 9.13 \\
+WCC & Industrials & -0.15 & 0.59 & 1.98 & 0.14 & 0.50 & 8.17 \\
+CTS & Information Technology & 0.31 & 0.58 & 1.04 & 0.14 & 0.22 & 8.05 \\
+TTMI & Information Technology & -0.12 & 0.81 & 1.83 & 0.19 & 0.32 & 11.17 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:mm} shows wide variation in market sensitivity. Every beta is significantly different from zero, and the estimates range from 0.55 for Haemonetics (HAE) to 1.98 for WCC. A 1\% decline in the market has been associated with an average decline of almost 2\% in WCC and about half a percent in HAE, apart from the intercept. A beta above one indicates greater sensitivity to market movements, while a beta between zero and one indicates lower sensitivity. When tested against one, four betas are significantly higher (BKNG, NSIT, TTMI, and WCC) and three are significantly lower (BAX, BRO, and HAE) at the 5\% level. The estimate for ANF, 1.44, is not distinguishable from one because its standard error is large. The two health care stocks have the lowest betas, but two firms cannot support a conclusion about a sector.
+
+Furthermore, a low beta should not be mistaken for low risk. HAE has the lowest beta in the table and a residual volatility of 9.94\% per month, higher than that of WCC. Only 5\% of its variance is associated with the market. At the other extreme, WCC has an $R^2$ of 50\%. Even there, half of the variance is unrelated to the index. A low $R^2$ does not mean that beta is misspecified or unimportant. It means that most of the stock's movement comes from sources other than the index, much of which can be reduced in a portfolio. The 50-stock portfolio illustrates this exact point: its $R^2$ is 82\%, compared with a range of 5\% to 50\% for the ten stocks.
+
+The intercept is the average return that is not matched by the stock's exposure to the index. A positive value indicates a return above $\hat\beta_i\bar R_m$ and a negative value a return below it. Seven of the ten estimates are positive, but none is statistically significant, and the largest $t$-statistic is 1.50 (BRO). With standard errors between 0.42\% and 1.04\% per month, an intercept of half a percent per month, which would be economically large, could not be detected reliably.
+
+Even precise intercepts could not be read as abnormal returns, for two reasons. The first is that raw returns are used. If the capital asset pricing model held in excess returns with a constant risk-free rate $r_f$, the raw-return intercept would equal $(1-\beta_i)r_f$, which is positive for low-beta stocks and negative for high-beta stocks. The second is that index returns omit dividends. If the monthly dividend yield on the index is approximately constant at $d$, the intercept is overstated by $\beta_id$ relative to a regression on total market returns. At a yield of 2\% per year, assumed here for illustration, the overstatement would be about 0.17\% per month for a stock with a beta of one, comparable in size to several of the estimates in Table~\ref{tab:mm}.
+
+\section{Rolling Estimates and Parameter Uncertainty}\label{sec:roll}
+The preceding estimates treat volatility and beta as constant for almost 17 years. Shorter windows relax that restriction at the cost of precision. The trade-off is examined for WCC, the stock with the highest beta and $R^2$ among the ten.
+
+\subsection{Expanding and Rolling Volatility}\label{sec:rvol}
+The expanding estimator at month $t$ uses all returns to date, and the rolling estimator uses only the most recent 12:
+\begin{equation}
+s^{E}_{t}=\Bigl[\tfrac{1}{t-1}\sum_{\tau=1}^{t}(r_\tau-\bar r_{1:t})^2\Bigr]^{1/2},\qquad
+s^{R}_{t}=\Bigl[\tfrac{1}{11}\sum_{\tau=t-11}^{t}(r_\tau-\bar r_{t-11:t})^2\Bigr]^{1/2},\label{eq:vol}
+\end{equation}
+where $\bar r_{a:b}$ is the mean return from month $a$ through month $b$. Both begin in December 2010, when 12 returns are first available, and yield 192 estimates.
+
+\begin{figure}[tbp]
+\caption{Expanding and Rolling Volatility}\label{fig:vol}
+\exnote{The figure plots the standard deviation of monthly returns estimated from all data to date (expanding window) and from the most recent 12 months (rolling window). Each estimate is plotted at the last month of its window. Estimates run from December 2010 through November 2026. Vertical scales differ across panels.}
+\centering\includegraphics[width=\linewidth]{figure_2a.pdf}
+\end{figure}
+
+\begin{table}[tbp]
+\caption{Expanding and Rolling Estimates}\label{tab:roll}
+\exnote{The table summarizes the time series of estimates plotted in Figures~\ref{fig:vol} and~\ref{fig:beta}. SD is the standard deviation of the estimates over time, in percentage points in Panel A. Rolling windows contain 12 months. Expanding windows contain at least 12 months for volatility and 24 months for beta. Latest is the estimate for November 2026. Average SE and average CI width refer to conventional OLS standard errors and 95\% confidence intervals. The full-sample row reports the single estimate based on all 203 months.}
+\centering\small\setstretch{1.05}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lS[table-format=2.2]S[table-format=1.2]S[table-format=-1.2]S[table-format=2.2]S[table-format=2.2]S[table-format=1.2]S[table-format=1.2]S[table-format=3.0]@{}}
+\toprule
+\multicolumn{9}{@{}l}{\textit{Panel A: Volatility (\% per month)}} \\
+\addlinespace[2pt]
+Series & {Mean} & {SD} & {Min.} & {Max.} & {Latest} & {} & {} & {Obs.} \\
+\midrule
+WCC, expanding & 11.07 & 1.02 & 9.68 & 14.62 & 11.55 &  &  & 192 \\
+WCC, rolling & 10.86 & 4.28 & 4.77 & 26.25 & 11.00 &  &  & 192 \\
+S\&P 500, expanding & 4.06 & 0.42 & 3.40 & 5.57 & 4.14 &  &  & 192 \\
+S\&P 500, rolling & 3.94 & 1.42 & 1.11 & 7.51 & 4.01 &  &  & 192 \\
+\midrule
+\multicolumn{9}{@{}l}{\textit{Panel B: Market beta of WCC}} \\
+\addlinespace[2pt]
+Series & {Mean} & {SD} & {Min.} & {Max.} & {Latest} & {\shortstack{Average\\SE}} & {\shortstack{Average\\CI width}} & {Obs.} \\
+\midrule
+Expanding & 2.04 & 0.10 & 1.90 & 2.39 & 1.98 & 0.20 & 0.78 & 180 \\
+Rolling & 1.93 & 0.82 & -1.02 & 4.34 & 2.13 & 0.65 & 2.91 & 192 \\
+Full sample & 1.98 &  &  &  &  & 0.14 & 0.55 & 1 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Figure~\ref{fig:vol} and Panel A of Table~\ref{tab:roll} show that the two estimators agree on average and differ sharply in variability. The mean volatility of WCC is 11.1\% with the expanding window and 10.9\% with the rolling window, but the rolling estimate varies about four times as much over time and ranges from 4.8\% to 26.3\%.
+
+Two distinct mechanisms are at work here. The first is sample size. A standard deviation based on 12 observations has a large sampling error even when true volatility is constant, whereas the expanding estimate becomes steadily more precise. The second is the treatment of old data. In a rolling window, each return has a weight of one-twelfth while it is included and zero afterwards, so an extreme month moves the estimate when it enters and again when it leaves. In an expanding window it is only gradually diluted. November 2020, when WCC rose 58.1\%, provides an example for this. The rolling estimate fell from 16.6\% in October 2021 to 8.0\% in November 2021, when that observation dropped out. No comparable change in risk need have occurred in that month.
+
+Rolling estimates also respond to genuine changes in conditions, which the expanding window obscures. In March 2020 WCC lost 43.7\% and the index 12.5\%. Rolling volatility rose from 11.3\% to 16.6\% for WCC in a single month and later peaked at 26.3\% in December 2020, when the window contained both the March decline and the November rebound. The corresponding expanding estimate moved only from 9.9\% to 10.7\% in March. Market volatility was also elevated in the second half of 2022. No comparable rise is visible for WCC in those months, so market stress does not pass through to an individual stock uniformly.
+
+\subsection{Expanding and Rolling Market Beta}\label{sec:rbeta}
+Equation~\eqref{eq:mm} is re-estimated each month with all data to date, once 24 observations are available, and with exactly the most recent 12 observations. The conventional OLS standard error and 95\% confidence interval for a window of $n$ months are
+\begin{equation}
+\SE(\hat\beta)=\frac{s_e}{\sqrt{(n-1)s_m^2}},\qquad
+\hat\beta\pm t_{0.975,\,n-2}\,\SE(\hat\beta),\label{eq:ci}
+\end{equation}
+where $s_e$ is the residual standard error and $s_m^2$ is the sample variance of the market return within the window. A 12-month window leaves ten degrees of freedom, for which the critical value is 2.23. Equation~\eqref{eq:ci} shows that precision depends on three quantities: residual risk, the number of observations, and the amount of market variation in the window.
+
+\begin{figure}[tbp]
+\caption{Expanding and Rolling Market Beta for WESCO International}\label{fig:beta}
+\exnote{The figure plots OLS estimates of the market beta of WCC from all data to date (minimum of 24 months) and from the most recent 12 months. Shaded areas are 95\% confidence intervals based on conventional OLS standard errors and Student $t$ critical values. The dashed line marks the full-sample estimate. Estimates run through November 2026.}
+\centering\includegraphics[width=\linewidth]{figure_2b.pdf}
+\end{figure}
+
+The full-sample beta is 1.98, with a 95\% confidence interval of 1.70 to 2.25.\footnote{Conventional standard errors assume homoskedastic, serially uncorrelated residuals. A heteroskedasticity-robust standard error for the full sample is 0.19, compared with 0.14, which suggests that the reported intervals are somewhat too narrow.} Figure~\ref{fig:beta} and Panel B of Table~\ref{tab:roll} show that expanding estimates settle quickly and remain between 1.90 and 2.24 from 2013 onward. Their intervals narrow as data accumulate and exclude one throughout. Rolling estimates range from $-1.02$ in May 2013 to 4.34 in October 2017. The average rolling interval is 2.91 wide, compared with 0.78 for the expanding window, and 134 of the 192 rolling intervals include one.
+
+The extremes show how such values arise. In the 12 months ending in October 2017, the monthly volatility of the index was only 1.19\%. With so little variation in the regressor, beta was estimated with considerable uncertainty. The standard error was 2.50, and the interval ran from $-1.24$ to 9.92. A point estimate of 4.34 in these circumstances says little about exposure. By contrast, large market movements in the 12 months ending in March 2020 produced a much more precise estimate, 2.63 with a standard error of 0.38. Beta appears higher in 2020 and early 2021, but those estimates share a few influential observations.
+
+So, do these patterns show that beta changes over time? Variation in point estimates is not sufficient because estimates would fluctuate even if the parameter were fixed. The magnitude of such fluctuations can be gauged by simulation. Beta is held at its full-sample value, the observed market returns are retained, and residuals are resampled at random with replacement. Across 5,000 simulated histories, the standard deviation of the 192 rolling betas averages 0.75, with a 5th to 95th percentile range of 0.54 to 1.02. The value observed in the data is 0.82. The typical simulated history also contains rolling betas as low as $-0.1$ and as high as 4.0. Dispersion of the magnitude in Figure~\ref{fig:beta} is therefore what a constant beta would be expected to produce, given the residual risk of WCC and the length of the window.
+
+This result, however, does not establish that beta is constant. The simulation has little ability to detect moderate variation, and it assumes that residuals are independent with constant variance. The rolling intervals contain the full-sample estimate in 167 of 192 windows (87\%), somewhat below the nominal 95\%. That count is not a formal test of stability either. Consecutive windows share 11 of their 12 observations, so the exceptions arrive in runs, most notably from late 2011 through mid-2012 and from April 2022 through January 2023, and they do not represent independent rejections. Real changes in the exposure of WCC, for example through acquisitions, leverage, or its customer base, remain possible. \citet[pp.~131--132]{fama1976} describes the same dilemma. Longer samples reduce sampling error only if beta is stable, and for monthly data a window of five to seven years is suggested as a compromise. \citet{lewellennagel2006} pursue a different solution, in which short windows are combined with higher-frequency returns. The appropriate conclusion is limited. Twelve monthly observations are too few to separate changes in exposure from noise.
+
+\section{Conclusion}\label{sec:conc}
+In a stratified sample of 50 U.S. stocks observed from 2010 through 2026, much of the benefit of diversification is achieved with relatively few stocks. Volatility falls by about one-third between 5 and 25 stocks and does not fall further in the sequence studied. By the time 50 stocks are held, covariances account for 92\% of portfolio variance, and volatility is already close to the floor implied by the average covariance among the holdings. For an investor confined to similar stocks, there appears to be little room for further risk reduction simply by increasing the number of holdings. Greater reductions may be achieved by investing in assets with lower covariances or by changing the portfolio weights.
+
+The comparison with value-weighted portfolios illustrates the importance of this last point. Despite its considerably greater concentration, the value-weighted portfolio of 50 stocks exhibits lower volatility, almost entirely attributable to its lower market exposure. There are, however, limits to what diversification can achieve. Although averaging across stocks mitigates the impact of firm-specific extreme returns, the March 2020 example illustrates how little protection it may offer against large common shocks.
+
+An additional difficulty lies in estimating the market exposure that remains. While rolling 12-month betas respond more readily to recent developments, much of the variation observed in the estimates for WCC can be reproduced even when the underlying beta is held constant. It is therefore difficult to determine from these estimates alone how much of the observed variation reflects genuine changes in market exposure.
+
+Finally, these findings should be interpreted in light of the limitations of the sample and the methodology employed. The stocks in the sample are surviving members of contemporary indices, which may bias average returns upward, and only five sectors are represented in the paper. The benchmark excludes dividends and consists primarily of large firms, and raw returns are used in place of excess returns. The results also depend on the particular alphabetical ordering of the stocks, although the comparison with randomly selected portfolios provides some indication of the extent of this dependence. The analysis could be extended by constructing a point-in-time investment universe that includes delisted firms, using a total-return benchmark and excess returns, and examining the sources of residual covariance within a multifactor framework. Finally, the use of daily returns and a formal test of beta stability over non-overlapping windows could help distinguish changes in market exposure from sampling variation.
+
+\clearpage
+\bibliographystyle{econ-aea}
+\bibliography{references}
+
+\newgeometry{left=1in,right=1in,top=1in,bottom=1in}
+\appendix
+\setcounter{table}{0}\renewcommand{\thetable}{A.\arabic{table}}
+\section{Stock Universe and Screening}\label{sec:firms}
+Table~\ref{tab:universe} lists the 50 stocks in the alphabetical order used to form the nested portfolios. Table~\ref{tab:screen} lists the candidates that were drawn at random and then rejected because their price histories were incomplete.
+
+\begin{table}[h!]
+\caption{Stock Universe}\label{tab:universe}
+\exnote{The table lists the 50 stocks in alphabetical order by ticker, with company names, GICS sectors, and S\&P index membership (500, MidCap 400, or SmallCap 600) as of December 2026. Small gaps mark the boundaries of the 5-, 10-, and 25-stock portfolios.}
+\centering\scriptsize\setstretch{1}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlllc@{}}
+\toprule
+ & Ticker & Company & GICS sector & S\&P index \\
+\midrule
+1 & ACGL & Arch Capital Group & Financials & 500 \\
+2 & ADBE & Adobe Inc. & Information Technology & 500 \\
+3 & AGO & Assured Guaranty Ltd. & Financials & 600 \\
+4 & ANF & Abercrombie \& Fitch & Consumer Discretionary & 400 \\
+5 & ARWR & Arrowhead Pharmaceuticals & Health Care & 400 \\
+\addlinespace[2pt]
+6 & ASB & Associated Bank & Financials & 400 \\
+7 & AYI & Acuity Inc. & Industrials & 400 \\
+8 & BAX & Baxter International & Health Care & 500 \\
+9 & BKNG & Booking Holdings & Consumer Discretionary & 500 \\
+10 & BRO & Brown \& Brown & Financials & 500 \\
+\addlinespace[2pt]
+11 & CBRL & Cracker Barrel & Consumer Discretionary & 600 \\
+12 & CCL & Carnival Corporation & Consumer Discretionary & 500 \\
+13 & CHRW & C.H. Robinson & Industrials & 500 \\
+14 & CNXN & PC Connection, Inc. & Information Technology & 600 \\
+15 & CPF & Central Pacific Financial Corp. & Financials & 600 \\
+16 & CTAS & Cintas & Industrials & 500 \\
+17 & CTS & CTS Corporation & Information Technology & 600 \\
+18 & CVSA & Covista Inc. & Consumer Discretionary & 600 \\
+19 & EBAY & eBay Inc. & Consumer Discretionary & 500 \\
+20 & GLW & Corning Inc. & Information Technology & 500 \\
+21 & HAE & Haemonetics & Health Care & 400 \\
+22 & HIG & The Hartford & Financials & 500 \\
+23 & ICUI & ICU Medical & Health Care & 600 \\
+24 & INTC & Intel & Information Technology & 500 \\
+25 & ISRG & Intuitive Surgical & Health Care & 500 \\
+\addlinespace[2pt]
+26 & L & Loews Corporation & Financials & 500 \\
+27 & LEN & Lennar & Consumer Discretionary & 500 \\
+28 & LFUS & Littelfuse & Information Technology & 400 \\
+29 & LH & Labcorp & Health Care & 500 \\
+30 & LMT & Lockheed Martin & Industrials & 500 \\
+31 & MAT & Mattel & Consumer Discretionary & 400 \\
+32 & MPWR & Monolithic Power Systems & Information Technology & 500 \\
+33 & MTN & Vail Resorts & Consumer Discretionary & 400 \\
+34 & NEOG & Neogen & Health Care & 600 \\
+35 & NOC & Northrop Grumman & Industrials & 500 \\
+36 & NOVT & Novanta & Information Technology & 400 \\
+37 & NPO & EnPro Industries, Inc. & Industrials & 600 \\
+38 & NSIT & Insight Enterprises, Inc. & Industrials & 600 \\
+39 & PDFS & PDF Solutions, Inc. & Information Technology & 600 \\
+40 & PRK & Park National Corp. & Financials & 600 \\
+41 & RDNT & RadNet, Inc. & Health Care & 600 \\
+42 & RNR & RenaissanceRe & Financials & 400 \\
+43 & ROCK & Gibraltar Industries, Inc. & Industrials & 600 \\
+44 & SCHL & Scholastic Corporation & Consumer Discretionary & 600 \\
+45 & TTMI & TTM Technologies & Information Technology & 400 \\
+46 & UTHR & United Therapeutics & Health Care & 400 \\
+47 & WCC & WESCO International & Industrials & 400 \\
+48 & WTFC & Wintrust Financial & Financials & 400 \\
+49 & WTS & Watts Water Technologies & Industrials & 400 \\
+50 & ZBH & Zimmer Biomet & Health Care & 500 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[h!]
+\caption{Rejected Candidates}\label{tab:screen}
+\exnote{The table lists the 22 randomly drawn candidates that were rejected for incomplete price histories. Missing months are expressed as a percentage of the 204 month-end prices from December 2009 through November 2026. The final replacement is the stock that ultimately filled the position, which in some cases required several draws.}
+\centering\footnotesize\setstretch{1}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llcS[table-format=2.1]l@{}}
+\toprule
+Ticker & GICS sector & S\&P index & {Missing months (\%)} & Final replacement \\
+\midrule
+AAMI & Financials & 600 & 28.4 & PRK \\
+AMRX & Health Care & 600 & 49.5 & NEOG \\
+AOSL & Information Technology & 600 & 2.0 & CTS \\
+BOOT & Consumer Discretionary & 600 & 28.4 & CBRL \\
+CCS & Consumer Discretionary & 600 & 26.5 & CBRL \\
+CNH & Industrials & 400 & 22.1 & AYI \\
+CON & Health Care & 600 & 85.8 & RDNT \\
+CSW & Industrials & 600 & 33.8 & ROCK \\
+ENPH & Information Technology & 600 & 13.2 & CTS \\
+FA & Industrials & 600 & 67.6 & NPO \\
+FERG & Industrials & 500 & 0.5 & CHRW \\
+HCA & Health Care & 500 & 7.4 & LH \\
+HUBS & Information Technology & 400 & 28.4 & NOVT \\
+LGIH & Consumer Discretionary & 600 & 23.0 & CBRL \\
+MFP & Industrials & 600 & 97.1 & ROCK \\
+NIC & Financials & 600 & 20.1 & PRK \\
+NXPI & Information Technology & 500 & 3.9 & GLW \\
+PRKS & Consumer Discretionary & 600 & 19.6 & CBRL \\
+QLYS & Information Technology & 400 & 16.2 & TTMI \\
+SYF & Financials & 500 & 27.0 & ACGL \\
+TGTX & Health Care & 400 & 2.5 & ARWR \\
+VEEV & Health Care & 500 & 22.5 & LH \\
+\bottomrule
+\end{tabular*}
+\end{table}
+\end{document}

@@ -1,0 +1,51 @@
+ticker,company,sector,sp_index
+ACGL,Arch Capital Group,Financials,500
+ADBE,Adobe Inc.,Information Technology,500
+AGO,Assured Guaranty Ltd.,Financials,600
+ANF,Abercrombie & Fitch,Consumer Discretionary,400
+ARWR,Arrowhead Pharmaceuticals,Health Care,400
+ASB,Associated Bank,Financials,400
+AYI,Acuity Inc.,Industrials,400
+BAX,Baxter International,Health Care,500
+BKNG,Booking Holdings,Consumer Discretionary,500
+BRO,Brown & Brown,Financials,500
+CBRL,Cracker Barrel,Consumer Discretionary,600
+CCL,Carnival Corporation,Consumer Discretionary,500
+CHRW,C.H. Robinson,Industrials,500
+CNXN,"PC Connection, Inc.",Information Technology,600
+CPF,Central Pacific Financial Corp.,Financials,600
+CTAS,Cintas,Industrials,500
+CTS,CTS Corporation,Information Technology,600
+CVSA,Covista Inc.,Consumer Discretionary,600
+EBAY,eBay Inc.,Consumer Discretionary,500
+GLW,Corning Inc.,Information Technology,500
+HAE,Haemonetics,Health Care,400
+HIG,The Hartford,Financials,500
+ICUI,ICU Medical,Health Care,600
+INTC,Intel,Information Technology,500
+ISRG,Intuitive Surgical,Health Care,500
+L,Loews Corporation,Financials,500
+LEN,Lennar,Consumer Discretionary,500
+LFUS,Littelfuse,Information Technology,400
+LH,Labcorp,Health Care,500
+LMT,Lockheed Martin,Industrials,500
+MAT,Mattel,Consumer Discretionary,400
+MPWR,Monolithic Power Systems,Information Technology,500
+MTN,Vail Resorts,Consumer Discretionary,400
+NEOG,Neogen,Health Care,600
+NOC,Northrop Grumman,Industrials,500
+NOVT,Novanta,Information Technology,400
+NPO,"EnPro Industries, Inc.",Industrials,600
+NSIT,"Insight Enterprises, Inc.",Industrials,600
+PDFS,"PDF Solutions, Inc.",Information Technology,600
+PRK,Park National Corp.,Financials,600
+RDNT,"RadNet, Inc.",Health Care,600
+RNR,RenaissanceRe,Financials,400
+ROCK,"Gibraltar Industries, Inc.",Industrials,600
+SCHL,Scholastic Corporation,Consumer Discretionary,600
+TTMI,TTM Technologies,Information Technology,400
+UTHR,United Therapeutics,Health Care,400
+WCC,WESCO International,Industrials,400
+WTFC,Wintrust Financial,Financials,400
+WTS,Watts Water Technologies,Industrials,400
+ZBH,Zimmer Biomet,Health Care,500
