@@ -14,15 +14,15 @@ The sample is drawn by stratified random sampling from five sectors and three S&
 
 ## Main Findings
 
-- **Most of the risk reduction occurs by 25 stocks.** Monthly volatility falls from 7.84% with 5 stocks to 5.10% with 25, and is 5.14% with 50. The small increase at the end is statistically indistinguishable from zero (p = 0.62).
-- **Covariances dominate the variance of larger portfolios.** Individual variances account for 64.9% of portfolio variance with 5 stocks and 7.7% with 50. The average covariance implies a floor of 4.99% per month for this group of stocks.
-- **Concentration does not necessarily raise volatility.** The 50-stock value-weighted portfolio has an effective size of about 11 stocks, yet its variance is 17% below that of the equal-weighted portfolio. Nearly all of the gap is matched by a lower market beta, 1.01 compared with 1.13.
-- **Diversification does not remove common shocks.** Normality is rejected for the 50-stock portfolio, which lost 19.2% in March 2020. Without that month, normality is not rejected (p = 0.63).
-- **Rolling betas are imprecise.** Betas for WESCO International (WCC) estimated over 12 months range from -1.02 to 4.34. Their standard deviation is 0.82. In simulations with a constant beta it averages 0.75, so the observed variation is not by itself evidence that beta changes.
+- **Most of the risk reduction occurs by 25 stocks:** Monthly volatility falls from 7.84% with 5 stocks to 5.10% with 25, and is 5.14% with 50. The small increase at the end is statistically indistinguishable from zero (p = 0.62).
+- **Covariances dominate the variance of larger portfolios:** Individual variances account for 64.9% of portfolio variance with 5 stocks and 7.7% with 50. The average covariance implies a floor of 4.99% per month for this group of stocks.
+- **Concentration does not necessarily raise volatility:** The 50-stock value-weighted portfolio has an effective size of about 11 stocks, yet its variance is 17% below that of the equal-weighted portfolio. Nearly all of the gap is matched by a lower market beta, 1.01 compared with 1.13.
+- **Diversification does not remove common shocks:** Normality is rejected for the 50-stock portfolio, which lost 19.2% in March 2020. Without that month, normality is not rejected (p = 0.63).
+- **Rolling betas are imprecise:** Betas for WESCO International (WCC) estimated over 12 months range from -1.02 to 4.34. Their standard deviation is 0.82. In simulations with a constant beta it averages 0.75, so the observed variation is not by itself evidence that beta changes.
 
 ## Selected Figures
 
-**Portfolio size and volatility.** The dashed line shows the volatility implied by random selection from the 50 stocks.
+**Portfolio size and volatility:** The dashed line shows the volatility implied by random selection from the 50 stocks.
 
 <img src="figures/figure_1a_portfolio_volatility.png" alt="Monthly volatility of equal-weighted portfolios by number of stocks" width="430">
 
@@ -36,13 +36,13 @@ The sample is drawn by stratified random sampling from five sectors and three S&
 
 ## Methodology
 
-- **Portfolios.** Equal-weighted portfolios are rebalanced monthly. Value weights use CRSP market capitalization at the end of the previous month. Concentration is measured by the Herfindahl-Hirschman Index and its inverse.
-- **Variance decomposition.** Portfolio variance is divided into individual variances and pairwise covariances, and separately into market and residual components.
-- **Random selection.** The alphabetical portfolios are compared with the expected variance under random selection and with 20,000 random draws of the same size.
-- **Inference.** The tests include t-tests of mean returns with conventional and Newey-West standard errors, Jarque-Bera tests of normality, and Pitman-Morgan tests of equal variances for correlated portfolios.
-- **Market model.** Returns of ten stocks, two drawn from each sector, are regressed on the S&P 500 return.
-- **Rolling estimates.** Volatility and beta are estimated with expanding windows and 12-month rolling windows.
-- **Constant-beta simulation.** Beta is held at its full-sample value and regression residuals are resampled in 5,000 histories.
+- **Portfolios:** Equal-weighted portfolios are rebalanced monthly. Value weights use CRSP market capitalization at the end of the previous month. Concentration is measured by the Herfindahl-Hirschman Index and its inverse.
+- **Variance decomposition:** Portfolio variance is divided into individual variances and pairwise covariances, and separately into market and residual components.
+- **Random selection:** The alphabetical portfolios are compared with the expected variance under random selection and with 20,000 random draws of the same size.
+- **Inference:** The tests include t-tests of mean returns with conventional and Newey-West standard errors, Jarque-Bera tests of normality, and Pitman-Morgan tests of equal variances for correlated portfolios.
+- **Market model:** Returns of ten stocks, two drawn from each sector, are regressed on the S&P 500 return.
+- **Rolling estimates:** Volatility and beta are estimated with expanding windows and 12-month rolling windows.
+- **Constant-beta simulation:** Beta is held at its full-sample value and regression residuals are resampled in 5,000 histories.
 
 ## Data
 
@@ -141,10 +141,10 @@ The separate job name writes `compiled.pdf` and leaves the published PDF unchang
 
 ## Limitations
 
-- **Survivorship and look-ahead bias.** The stocks are current index members with nearly 17 years of continuous prices. Average returns are probably overstated and should not be read as returns that were available in advance.
-- **Benchmark.** The S&P 500 price index excludes dividends, whereas stock returns include them. Regression intercepts are therefore overstated. Returns are not in excess of the risk-free rate.
-- **Sample dependence.** The results depend on 50 stocks, five sectors, and one alphabetical ordering. The comparison with random portfolios indicates how much the ordering matters.
-- **Inference.** Conventional standard errors for beta are probably too small. Rolling windows overlap, and the simulation has little power to detect moderate changes in beta.
+- **Survivorship and look-ahead bias:** The stocks are current index members with nearly 17 years of continuous prices. Average returns are probably overstated and should not be read as returns that were available in advance.
+- **Benchmark:** The S&P 500 price index excludes dividends, whereas stock returns include them. Regression intercepts are therefore overstated. Returns are not in excess of the risk-free rate.
+- **Sample dependence:** The results depend on 50 stocks, five sectors, and one alphabetical ordering. The comparison with random portfolios indicates how much the ordering matters.
+- **Inference:** Conventional standard errors for beta are probably too small. Rolling windows overlap, and the simulation has little power to detect moderate changes in beta.
 
 ## Acknowledgments
 
